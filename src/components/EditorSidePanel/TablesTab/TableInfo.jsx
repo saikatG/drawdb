@@ -27,7 +27,7 @@ export default function TableInfo({ data }) {
   const { t } = useTranslation();
   const [indexActiveKey, setIndexActiveKey] = useState("");
   const { layout } = useLayout();
-  const { deleteTable, updateTable, setTables } = useDiagram();
+  const { deleteTable, deleteAllFields, updateTable, setTables } = useDiagram();
   const { setUndoStack, setRedoStack } = useUndoRedo();
   const { setSaveState } = useSaveState();
   const [editField, setEditField] = useState({});
@@ -328,6 +328,13 @@ export default function TableInfo({ data }) {
             }}
           >
             {t("add_field")}
+          </Button>
+          <Button
+            type="danger"
+            disabled={layout.readOnly || data.fields.length === 0}
+            onClick={() => deleteAllFields(data.id)}
+          >
+            {t("delete_all_fields")}
           </Button>
           <Button
             type="danger"

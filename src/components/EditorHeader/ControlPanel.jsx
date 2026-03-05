@@ -83,6 +83,7 @@ import { exportSavedData } from "../../utils/exportSavedData";
 import { nanoid } from "nanoid";
 import { getTableHeight } from "../../utils/utils";
 import { deleteFromCache, STORAGE_KEY } from "../../utils/cache";
+import { arrangeTables } from "../../utils/arrangeTables";
 import { useLiveQuery } from "dexie-react-hooks";
 import { DateTime } from "luxon";
 
@@ -109,6 +110,7 @@ export default function ControlPanel({ title, setTitle, lastSaved }) {
     addTable,
     updateTable,
     deleteField,
+    deleteAllFields,
     deleteTable,
     updateField,
     setRelationships,
@@ -220,6 +222,9 @@ export default function ControlPanel({ title, setTitle, lastSaved }) {
           const updatedFields = table.fields.slice();
           updatedFields.splice(a.data.index, 0, a.data.field);
           updateTable(a.tid, { fields: updatedFields });
+        } else if (a.component === "fields_delete_all") {
+          setRelationships((prev) => [...prev, ...a.data.relationships]);
+          updateTable(a.tid, { fields: a.data.fields });
         } else if (a.component === "field_add") {
           updateTable(a.tid, {
             fields: table.fields.filter((e) => e.id !== a.fid),
@@ -382,6 +387,8 @@ export default function ControlPanel({ title, setTitle, lastSaved }) {
           updateField(a.tid, a.fid, a.redo);
         } else if (a.component === "field_delete") {
           deleteField(a.data.field, a.tid, false);
+        } else if (a.component === "fields_delete_all") {
+          deleteAllFields(a.tid, false);
         } else if (a.component === "field_add") {
           updateTable(a.tid, {
             fields: [
@@ -1731,6 +1738,45 @@ export default function ControlPanel({ title, setTitle, lastSaved }) {
               disabled={layout.readOnly}
             >
               <IconAddNote />
+            </button>
+          </Tooltip>
+          <Divider layout="vertical" margin="8px" />
+          <Tooltip content={t("auto_arrange")} position="bottom">
+            <button
+              className="py-1 px-2 hover-2 rounded-sm flex items-center disabled:opacity-50"
+              onClick={() => {
+                if (tables.length === 0) return;
+                const diagramCopy = {
+                  tables: tables.map((t) => ({ ...t })),
+                  relationships: [...relationships],
+                };
+                arrangeTables(diagramCopy, settings.tableWidth);
+                const elements = tables.map((orig) => {
+                  const arranged = diagramCopy.tables.find(
+                    (a) => a.id === orig.id,
+                  );
+                  return {
+                    id: orig.id,
+                    type: ObjectType.TABLE,
+                    undo: { x: orig.x, y: orig.y },
+                    redo: { x: arranged.x, y: arranged.y },
+                  };
+                });
+                setUndoStack((prev) => [
+                  ...prev,
+                  {
+                    action: Action.MOVE,
+                    bulk: true,
+                    message: t("auto_arrange"),
+                    elements,
+                  },
+                ]);
+                setRedoStack([]);
+                elements.forEach((el) => updateTable(el.id, el.redo));
+              }}
+              disabled={layout.readOnly || tables.length === 0}
+            >
+              <i className="fa-solid fa-arrows-up-down-left-right" />
             </button>
           </Tooltip>
           <Divider layout="vertical" margin="8px" />

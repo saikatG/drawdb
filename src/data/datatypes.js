@@ -346,6 +346,16 @@ const defaultTypesBase = {
     hasPrecision: false,
     noDefault: true,
   },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: enumSetColor,
+    checkDefault: (field) => {
+      return ["1", "3", "5", "7", "9"].includes(field.default);
+    },
+    hasCheck: false,
+    isSized: false,
+    hasPrecision: false,
+  },
 };
 
 export const defaultTypes = new Proxy(defaultTypesBase, {
@@ -810,6 +820,16 @@ const mysqlTypesBase = {
     hasCheck: false,
     hasPrecision: false,
     noDefault: true,
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: enumSetColor,
+    checkDefault: (field) => {
+      return ["1", "3", "5", "7", "9"].includes(field.default);
+    },
+    hasCheck: false,
+    isSized: false,
+    hasPrecision: false,
   },
 };
 
@@ -1400,6 +1420,16 @@ const postgresTypesBase = {
     hasQuotes: true,
     noDefault: true,
   },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: enumSetColor,
+    checkDefault: (field) => {
+      return ["1", "3", "5", "7", "9"].includes(field.default);
+    },
+    hasCheck: false,
+    isSized: false,
+    hasPrecision: false,
+  },
 };
 
 export const postgresTypes = new Proxy(postgresTypesBase, {
@@ -1548,6 +1578,16 @@ const sqliteTypesBase = {
     isSized: false,
     hasPrecision: false,
     hasQuotes: true,
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: enumSetColor,
+    checkDefault: (field) => {
+      return ["1", "3", "5", "7", "9"].includes(field.default);
+    },
+    hasCheck: false,
+    isSized: false,
+    hasPrecision: false,
   },
 };
 
@@ -1970,6 +2010,16 @@ const mssqlTypesBase = {
     hasQuotes: true,
     noDefault: true,
   },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: enumSetColor,
+    checkDefault: (field) => {
+      return ["1", "3", "5", "7", "9"].includes(field.default);
+    },
+    hasCheck: false,
+    isSized: false,
+    hasPrecision: false,
+  },
 };
 
 export const mssqlTypes = new Proxy(mssqlTypesBase, {
@@ -2200,6 +2250,16 @@ const oraclesqlTypesBase = {
     hasPrecision: false,
     defaultSize: 255,
     hasQuotes: false,
+  },
+  MYPRIMETYPE: {
+    type: "MYPRIMETYPE",
+    color: enumSetColor,
+    checkDefault: (field) => {
+      return ["1", "3", "5", "7", "9"].includes(field.default);
+    },
+    hasCheck: false,
+    isSized: false,
+    hasPrecision: false,
   },
 };
 
